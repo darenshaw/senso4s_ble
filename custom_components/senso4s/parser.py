@@ -343,8 +343,8 @@ def build_cylinder_config(
     Returns:
         5 bytes for writing to characteristic
     """
-    empty_dag = int(empty_weight_kg * 100)
-    capacity_dag = int(gas_capacity_kg * 100)
+    empty_dag = int(round(empty_weight_kg * 100))
+    capacity_dag = int(round(gas_capacity_kg * 100))
 
     data = bytearray(5)
     struct.pack_into("<H", data, 0, empty_dag)
